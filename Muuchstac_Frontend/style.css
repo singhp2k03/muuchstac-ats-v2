@@ -157,22 +157,77 @@ input:checked + .slider:before { transform: translateX(20px); }
 
 /* --- 5. BUTTONS & LOADING --- */
 button#submitBtn {
-    background-color: var(--primary);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--primary) 0%, #4338ca 100%);
     color: white;
     border: none;
-    padding: 14px 24px;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 8px;
+    padding: 16px 24px;
+    
+    /* --- IMPROVED PREMIUM TYPOGRAPHY --- */
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    /* ----------------------------------- */
+    
+    border-radius: 10px;
     cursor: pointer;
     width: 100%;
-    transition: background-color 0.2s, transform 0.1s;
-    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-button#submitBtn:hover { background-color: var(--primary-hover); }
-button#submitBtn:active { transform: scale(0.99); }
-button#submitBtn:disabled { background-color: #94a3b8; cursor: not-allowed; }
+button#submitBtn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #3730a3 100%);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+button#submitBtn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+button#submitBtn:disabled {
+    background: #94a3b8;
+    box-shadow: none;
+    cursor: wait;
+    transform: none;
+}
+
+/* Premium Shimmer Animation on Hover */
+button#submitBtn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transform: skewX(-25deg);
+    z-index: 1;
+}
+
+button#submitBtn:hover::after {
+    animation: premiumShine 1.2s ease-out infinite;
+}
+
+@keyframes premiumShine {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+
+/* Make sure the icon stays above the shimmer */
+button#submitBtn svg {
+    position: relative;
+    z-index: 2;
+}
 
 #loading {
     text-align: center;
@@ -503,11 +558,6 @@ td small { color: var(--text-muted); display: block; margin-top: 4px;}
 }
 
 /* --- 11. UI POLISH FIXES --- */
-button#submitBtn:disabled { 
-    background-color: #93c5fd; 
-    cursor: wait; 
-}
-
 .btn-spinner {
     animation: spin 1s linear infinite;
 }
@@ -836,6 +886,7 @@ body.dark-mode .custom-toast {
     from { transform: scaleX(1); }
     to { transform: scaleX(0); }
 }
+
 /* --- 17. MODERN NUMBER INPUT (PASSING SCORE) --- */
 
 /* Hide default browser spin buttons */

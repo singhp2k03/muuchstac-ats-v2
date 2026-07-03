@@ -27,7 +27,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(
 logger = logging.getLogger(__name__)
 
 # --- CONFIGURATION ---
-GEMINI_API_KEY = os.getenv("AIzaSyCW-Gp1EdL2iUHPzHrxufrGzu7xb4DI60w")   
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")   
 # OPENAI_API_KEY = os.getenv("OPENAI_API_KEY") # Ready for future
 # CUSTOM_API_URL = os.getenv("CUSTOM_API_URL") # Ready for future
 
